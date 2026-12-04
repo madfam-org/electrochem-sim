@@ -18,4 +18,3 @@ isort==5.13.2
 
 # Security scanning
 bandit==1.7.5
-safety==3.0.1

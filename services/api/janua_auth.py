@@ -12,7 +12,8 @@ from typing import Optional
 from dotenv import load_dotenv
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
+import jwt
+from jwt import PyJWTError
 from pydantic import BaseModel
 
 load_dotenv()
@@ -85,7 +86,7 @@ def verify_janua_token(token: str) -> Optional[JanuaTokenPayload]:
             iat=payload.get("iat"),
             iss=payload.get("iss", "janua"),
         )
-    except JWTError as e:
+    except PyJWTError as e:
         return None
 
 
