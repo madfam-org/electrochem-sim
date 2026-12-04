@@ -81,7 +81,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install mypy types-redis types-python-jose
+          pip install mypy types-redis
           pip install -r requirements.txt || true
 
       - name: Run MyPy (type checking)
@@ -140,9 +140,10 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest pytest-cov pytest-asyncio pytest-xdist
-          pip install -r requirements.txt || true
-          pip install -r requirements-test.txt || true
+          pip install -r requirements.txt -r requirements-test.txt pytest-xdist
+
+      - name: Verify JWT authentication
+        run: python -m pytest -q tests/test_jwt.py
 
       - name: Run tests with coverage
         env:

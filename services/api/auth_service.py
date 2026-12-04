@@ -6,7 +6,8 @@ from datetime import datetime, timedelta
 from typing import Optional
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-from jose import JWTError, jwt
+import jwt
+from jwt import PyJWTError
 from passlib.context import CryptContext
 from sqlalchemy.orm import Session
 import secrets
@@ -186,7 +187,7 @@ async def get_current_user(
         if user_id is None:
             raise credentials_exception
             
-    except JWTError as e:
+    except PyJWTError as e:
         logger.warning(f"JWT validation failed: {e}")
         raise credentials_exception
     
@@ -250,7 +251,7 @@ async def get_current_user_from_token(token: str, db: Session) -> User:
         if user_id is None:
             raise credentials_exception
 
-    except JWTError as e:
+    except PyJWTError as e:
         logger.warning(f"JWT validation failed: {e}")
         raise credentials_exception
 
