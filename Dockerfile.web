@@ -1,74 +1,40 @@
-# =============================================================================
-# GALVANA Web - Dockerfile
-# =============================================================================
-# Multi-stage build for React visualization frontend
-# =============================================================================
-
 FROM node:20-alpine AS deps
 
-WORKDIR /app
-
-# Copy package files
-COPY package*.json ./
-COPY apps/web/package*.json ./apps/web/
-
-# Install dependencies
+WORKDIR /app/apps/web
+COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci --legacy-peer-deps
 
-# =============================================================================
-# Development Stage
-# =============================================================================
-FROM node:20-alpine AS dev
+FROM deps AS dev
 
-WORKDIR /app
-
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
-COPY . .
-
+COPY apps/web/ ./
 EXPOSE 3000
+CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0"]
 
-CMD ["npm", "run", "dev", "--prefix", "apps/web"]
+FROM deps AS builder
 
-# =============================================================================
-# Builder Stage
-# =============================================================================
-FROM node:20-alpine AS builder
+COPY apps/web/ ./
+# Next.js inlines this browser-visible value during the build.
+ARG NEXT_PUBLIC_API_URL=https://api.galvana.io
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+RUN mkdir -p public && npm run build
 
-WORKDIR /app
-
-COPY --from=deps /app/node_modules ./node_modules
-COPY --from=deps /app/apps/web/node_modules ./apps/web/node_modules
-COPY . .
-
-# Build the application
-RUN npm run build --prefix apps/web
-
-# =============================================================================
-# Production Stage
-# =============================================================================
 FROM node:20-alpine AS runner
 
 WORKDIR /app
-
 ENV NODE_ENV=production
+ENV HOSTNAME=0.0.0.0
+ENV PORT=3000
 
-# Create non-root user
 RUN addgroup --system --gid 1001 galvana \
     && adduser --system --uid 1001 galvana
 
-# Copy built assets
-COPY --from=builder --chown=galvana:galvana /app/apps/web/dist ./dist
-
-# Install serve for static file serving
-RUN npm install -g serve
+COPY --from=builder --chown=galvana:galvana /app/apps/web/.next/standalone ./
+COPY --from=builder --chown=galvana:galvana /app/apps/web/.next/static ./.next/static
+COPY --from=builder --chown=galvana:galvana /app/apps/web/public ./public
 
 USER galvana
-
 EXPOSE 3000
-
-# Health check
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-    CMD wget --no-verbose --tries=1 --spider http://localhost:3000 || exit 1
+    CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/api/health || exit 1
 
-CMD ["serve", "-s", "dist", "-l", "3000"]
+CMD ["node", "server.js"]
