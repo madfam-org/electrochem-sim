@@ -18,7 +18,7 @@ spec:
         context: .
         source:
           git:
-            repository: https://github.com/madfam-io/electrochem-sim
+            repository: https://github.com/madfam-org/electrochem-sim
             branch: main
             autoDeploy: true
 
