@@ -1,5 +1,17 @@
 # Galvana MVP - Quick Start Guide
 
+## Offline simulation
+
+Follow the [offline starter setup](../../README.md#offline-simulation-starter) and run from the repository root:
+
+```bash
+python examples/run_demo.py --offline
+```
+
+The demo prints one JSON object containing the fixed synthetic scenario's simulation frames. The
+per-frame data use seconds, A/m², mol/m³, volts, and meters for time, current density,
+concentration, potential, and position.
+
 ## 🚀 Get Started in 5 Minutes
 
 ### Prerequisites
@@ -38,7 +50,7 @@ docker compose -f infra/compose/docker-compose.dev.yml up -d
 
 ### 4. Run the Services
 
-Open **three terminal windows**:
+Open **two terminal windows**:
 
 **Terminal 1 - API Server:**
 ```bash
@@ -52,11 +64,6 @@ python main.py
 cd apps/web
 npm run dev
 # Web UI will be available at http://localhost:3000
-```
-
-**Terminal 3 - Test the System:**
-```bash
-python examples/run_demo.py
 ```
 
 ## 🎯 What You Can Do
@@ -87,16 +94,6 @@ curl -X POST http://localhost:8080/api/v1/runs \
 curl http://localhost:8080/api/v1/runs
 ```
 
-### Via Python
-
-```python
-# Run a local simulation
-from workers.sim_fenicsx.simple_solver import run_simulation
-
-results = run_simulation()
-print(f"Generated {len(results)} frames")
-```
-
 ## 📁 Project Structure
 
 ```
@@ -107,20 +104,6 @@ galvana/
 ├── examples/           # Demo scenarios
 └── infra/             # Docker configs
 ```
-
-## 🧪 Run the Demo
-
-The demo script tests the entire system:
-
-```bash
-python examples/run_demo.py
-```
-
-This will:
-1. Run a local simulation
-2. Generate a current vs time plot
-3. Test API endpoints (if running)
-4. Save results to `demo_results.json`
 
 ## 📊 View Results
 

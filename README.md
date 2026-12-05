@@ -75,6 +75,22 @@ plus **vision/roadmap** for the missing pieces above.
 
 ---
 
+## Offline simulation starter
+
+From the repository root, run the fixed synthetic nickel-plating scenario with Python 3.11.
+
+```bash
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'numpy==1.26.2' 'scipy==1.11.4' 'pyyaml==6.0.1'
+python examples/run_demo.py --offline
+```
+
+The existing simple 1D solver reads `examples/scenarios/ni_plating_mvp.yaml` and prints one JSON
+object with the scenario name and simulation frames. Each frame contains simulated time, current
+density, concentration, potential, and the spatial grid. This is a numerical demonstration for the
+bundled scenario. The Python environment above is sufficient to run it.
+
 ## Quickstart (local dev)
 
 > **Prereqs:** Docker ≥ 24, Python 3.11+, Node 20+, Git, Make (optional). Linux/macOS recommended.
@@ -114,16 +130,6 @@ npm run dev   # http://localhost:3000
 ```bash
 python services/hal/mock.py --profile cv-demo
 ```
-
-6. **Try an example run**
-
-```bash
-python examples/run_sim.py \
-  --scenario examples/scenarios/ni_plating.yaml \
-  --engine fenicsx
-```
-
-> Tip: Start both backends’ containers for parity tests (`workers/sim-fenicsx`, `workers/sim-moose`).
 
 ---
 
@@ -188,17 +194,17 @@ ALLOWED_ORIGINS=https://*.vercel.app,https://app.<domain>
 
 * **REST base:** `/api/v1`
 * **WebSocket:** `/ws/runs/{run_id}` → channels: `status`, `frames`, `logs`, `events`
-* **Python SDK** (`packages/sdk-py`):
+* **Planned Python SDK** (`packages/sdk-py`):
 
 ```python
 from galvana import Client
 c = Client(token="...")
-run = c.runs.start(scenario_yaml=open("examples/scenarios/ni_plating.yaml").read())
+run = c.runs.start(scenario_yaml=open("examples/scenarios/ni_plating_mvp.yaml").read())
 for frame in c.stream(run.id):
     print(frame.time, frame.current)
 ```
 
-* **JS Client** (`packages/sdk-js`): idiomatic fetch/WebSocket helpers for the web app.
+* **Planned JS client** (`packages/sdk-js`): idiomatic fetch/WebSocket helpers for the web app.
 
 ---
 
