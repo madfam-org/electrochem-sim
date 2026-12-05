@@ -61,8 +61,8 @@ make api
 # Run web frontend locally
 make web
 
-# Run a simulation example
-python examples/run_sim.py --scenario examples/scenarios/ni_plating.yaml --engine fenicsx
+# Run the bundled offline simulation
+python examples/run_demo.py --offline
 ```
 
 ### Code Quality

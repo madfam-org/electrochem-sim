@@ -3,20 +3,27 @@
 Demo script to test the MVP implementation
 """
 
-import sys
-import os
-import json
-import time
+from __future__ import annotations
+
+import argparse
 import asyncio
-import httpx
-import yaml
+import json
+import sys
+import time
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-# Add parent directory to path
-sys.path.insert(0, str(Path(__file__).parent.parent))
+import yaml
 
-# Import the solver directly
-from workers.sim_fenicsx.simple_solver import SimpleElectrochemistrySolver
+if TYPE_CHECKING:
+    import httpx
+
+EXAMPLES_DIR = Path(__file__).resolve().parent
+DEMO_SCENARIO = EXAMPLES_DIR / "scenarios" / "ni_plating_mvp.yaml"
+
+# The worker directory uses a hyphen and is not an importable Python package.
+sys.path.insert(0, str(EXAMPLES_DIR.parent / "workers" / "sim-fenicsx"))
+from simple_solver import SimpleElectrochemistrySolver, run_simulation  # noqa: E402
 
 API_URL = "http://localhost:8080"
 
@@ -130,6 +137,8 @@ def run_local_simulation(scenario_path: str):
 
 async def test_api():
     """Test the API endpoints"""
+    import httpx
+
     print("\n=== Testing API Endpoints ===")
     
     async with httpx.AsyncClient() as client:
@@ -142,8 +151,7 @@ async def test_api():
             return
         
         # Create scenario
-        scenario_path = "examples/scenarios/ni_plating_mvp.yaml"
-        scenario_id = await create_scenario(client, scenario_path)
+        scenario_id = await create_scenario(client, str(DEMO_SCENARIO))
         
         # Create run
         run_id = await create_run(client, scenario_id)
@@ -164,19 +172,34 @@ async def test_api():
 
 def main():
     """Main demo function"""
+    parser = argparse.ArgumentParser(description="Run the Galvana MVP demo")
+    parser.add_argument(
+        "--offline",
+        action="store_true",
+        help="Write the bundled simulation to stdout as JSON",
+    )
+    if parser.parse_args().offline:
+        frames = run_simulation(scenario_path=str(DEMO_SCENARIO))
+        print(
+            json.dumps(
+                {"scenario": DEMO_SCENARIO.name, "frames": frames}, allow_nan=False
+            )
+        )
+        return
+
+    import httpx
+
     print("=" * 50)
     print("Galvana MVP Demo")
     print("=" * 50)
     
-    scenario_path = "examples/scenarios/ni_plating_mvp.yaml"
-    
     # Check if scenario file exists
-    if not Path(scenario_path).exists():
-        print(f"Error: Scenario file not found: {scenario_path}")
+    if not DEMO_SCENARIO.exists():
+        print(f"Error: Scenario file not found: {DEMO_SCENARIO}")
         return
     
     # Run local simulation
-    results = run_local_simulation(scenario_path)
+    run_local_simulation(str(DEMO_SCENARIO))
     
     # Test API if available
     try:
