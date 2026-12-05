@@ -1,0 +1,6 @@
+[project]
+name = "galvana-offline-scenario-mcp"
+version = "0.1.0"
+description = "Local MCP description of Galvana's bundled offline simulation"
+requires-python = ">=3.11"
+dependencies = ["mcp==2.3.0", "pydantic>=2.11,<3", "pyyaml==6.0.1"]

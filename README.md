@@ -91,6 +91,9 @@ object with the scenario name and simulation frames. Each frame contains simulat
 density, concentration, potential, and the spatial grid. This is a numerical demonstration for the
 bundled scenario. The Python environment above is sufficient to run it.
 
+The [local scenario MCP tool](scripts/mcp-server/README.md) exposes the command, input bounds,
+and output units for client preflight.
+
 ## Quickstart (local dev)
 
 > **Prereqs:** Docker ≥ 24, Python 3.11+, Node 20+, Git, Make (optional). Linux/macOS recommended.
