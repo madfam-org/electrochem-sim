@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "product": "electrochem-sim",
+  "service": "electrochem-sim",
+  "owner": "electrochem-sim",
+  "coverage": "partial",
+  "source_revision": "e739c177951932eda2aaf7b21a1acd0f2971ab7a",
+  "observed_at": "2026-12-09T13:18:29+00:00",
+  "capabilities": [
+    {
+      "id": "offline-demo",
+      "label": "Consultar el contrato de simulación",
+      "job": "Leer los parámetros del ejemplo de simulación sin conexión.",
+      "audience": "platform_users",
+      "lifecycle": "implemented",
+      "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/e739c177951932eda2aaf7b21a1acd0f2971ab7a/scripts/mcp-server/server.py",
+      "surfaces": [
+        {
+          "kind": "mcp",
+          "entry": "describe_offline_demo",
+          "action": "read",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/e739c177951932eda2aaf7b21a1acd0f2971ab7a/scripts/mcp-server/server.py",
+          "setup": "scripts/mcp-server/README.md"
+        }
+      ],
+      "offers": []
+    }
+  ]
+}
