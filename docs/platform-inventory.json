@@ -4,16 +4,16 @@
   "service": "electrochem-sim",
   "owner": "electrochem-sim",
   "coverage": "partial",
-  "source_revision": "e739c177951932eda2aaf7b21a1acd0f2971ab7a",
-  "observed_at": "2026-12-09T13:18:29+00:00",
+  "source_revision": "be4826059db99a9d6811d67f614635c5b9b3e3ed",
+  "observed_at": "2026-12-28T07:55:35+00:00",
   "capabilities": [
     {
       "id": "offline-demo",
       "label": "Consultar el contrato de simulación",
-      "job": "Leer los parámetros del ejemplo de simulación sin conexión.",
+      "job": "Revisar el comando local, la malla, los intervalos nominales y las unidades del ejemplo antes de ejecutarlo.",
       "audience": "platform_users",
       "lifecycle": "implemented",
-      "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/e739c177951932eda2aaf7b21a1acd0f2971ab7a/scripts/mcp-server/server.py",
+      "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/be4826059db99a9d6811d67f614635c5b9b3e3ed/scripts/mcp-server/server.py#L58-L89",
       "surfaces": [
         {
           "kind": "mcp",
@@ -21,8 +21,30 @@
           "action": "read",
           "access": "local_client",
           "observed": "source_reviewed",
-          "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/e739c177951932eda2aaf7b21a1acd0f2971ab7a/scripts/mcp-server/server.py",
+          "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/be4826059db99a9d6811d67f614635c5b9b3e3ed/scripts/mcp-server/server.py#L92-L102",
+          "server": "galvana-offline-scenario",
+          "transport": "stdio",
           "setup": "scripts/mcp-server/README.md"
+        }
+      ],
+      "offers": []
+    },
+    {
+      "id": "offline-simulation",
+      "label": "Ejecutar la demostración de niquelado",
+      "job": "Simular el ejemplo sintético incluido con el modelo unidimensional y obtener en JSON la evolución de la densidad de corriente, la concentración y el potencial.",
+      "audience": "platform_users",
+      "lifecycle": "demo",
+      "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/be4826059db99a9d6811d67f614635c5b9b3e3ed/examples/run_demo.py#L173-L188",
+      "surfaces": [
+        {
+          "kind": "cli",
+          "entry": "python examples/run_demo.py --offline",
+          "action": "run",
+          "access": "local_client",
+          "observed": "source_reviewed",
+          "evidence_url": "https://github.com/madfam-org/electrochem-sim/blob/be4826059db99a9d6811d67f614635c5b9b3e3ed/examples/run_demo.py#L173-L188",
+          "setup": "Usar Python 3.11 y las versiones de NumPy, SciPy y PyYAML indicadas en README.md. Mantener la opción --offline."
         }
       ],
       "offers": []
